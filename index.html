@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti Mi Vida ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    text-align:center;
+}
+
+.card{
+    position:relative;
+    z-index:10;
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    max-width:400px;
+}
+
+#nombre{
+    font-size:35px;
+    font-weight:bold;
+    animation: brillo 2s infinite alternate;
+}
+
+@keyframes brillo{
+    from{ text-shadow:0 0 10px white;}
+    to{ text-shadow:0 0 25px pink;}
+}
+
+.flower{
+    position:absolute;
+    font-size:30px;
+    transition:2s;
+}
+
+#bouquet{
+    font-size:90px;
+    opacity:0;
+    transition:2s;
+    margin-top:15px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#ff4e8b;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" preload="auto">
+    <source src="melting.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Feliz San Valentín ❤️</h1>
+    <div id="nombre">AMM MI NOELITA</div>
+    <p>
+        Cada flor que aparece representa lo especial que ereh pala mí.
+        Y cuando todas se unen… forman todo mi amor por ti ,TE AMO AMOL🥺💖
+    </p>
+
+    <div id="bouquet">💐</div>
+    <button onclick="iniciarTodo()">amol haz click 🌸</button>
+    
+</div>
+
+<script>
+
+let flores = [];
+
+// Crear flores al cargar
+function crearFlor(){
+    const flor = document.createElement("div");
+    flor.classList.add("flower");
+    flor.innerHTML = "🌸";
+    flor.style.left = Math.random() * window.innerWidth + "px";
+    flor.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(flor);
+    flores.push(flor);
+}
+
+for(let i=0; i<15; i++){
+    crearFlor();
+}
+
+// FUNCIÓN PRINCIPAL
+function iniciarTodo(){
+
+    const music = document.getElementById("music");
+
+    // 🔥 EMPEZAR EN EL MINUTO 1
+    music.currentTime = 40;
+
+    music.volume = 0;
+
+    music.play().then(() => {
+
+        // 🎵 FADE IN SUAVE
+        let volumen = 0;
+        let fade = setInterval(()=>{
+            if(volumen < 1){
+                volumen += 0.02;
+                music.volume = volumen;
+            } else {
+                clearInterval(fade);
+            }
+        },200);
+
+    }).catch(error=>{
+        console.log("Error de reproducción:", error);
+    });
+
+    // 💐 FORMAR RAMO
+    const centroX = window.innerWidth/2;
+    const centroY = window.innerHeight/2;
+
+    flores.forEach(flor=>{
+        flor.style.left = centroX + "px";
+        flor.style.top = centroY + "px";
+    });
+
+    setTimeout(()=>{
+        document.getElementById("bouquet").style.opacity = 1;
+        alert("Prometo amarte hoy, mañana y toda la vida ❤️");
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
